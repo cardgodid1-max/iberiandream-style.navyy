@@ -1,0 +1,384 @@
+!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โปรแกรมทัวร์ — Iberian Dream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #c9a96e; --accent-light: #e0c898; --accent-dark: #a07840;
+      --accent-pale: #f5efe4; --white: #FFFFFF;
+      --text-dark: #1A1A1A; --text-mid: #444444; --text-soft: #777777;
+      --navy: #0d1b2a; --navy-mid: #13243a; --navy-light: #1c3050;
+      --shadow: rgba(0,0,0,0.12); --shadow-dark: rgba(0,0,0,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Sarabun', sans-serif; ;background: var(--white); color: var(--text-dark); overflow-x: hidden; animation: pageFadeIn 0.5s ease both; }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--accent-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; display: flex; justify-content: center; align-items: center;
+      gap: 0; padding: 0 2rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px) saturate(1.8);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled { background: rgba(255,255,255,1); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { position: absolute; left: 2rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #1a1a1a; letter-spacing: 0.5px; font-style: italic; text-decoration: none; }
+    .nav-links { display: flex; gap: 0; align-items: center; }
+    nav a { text-decoration: none; color: #888; font-size: 0.82rem; font-weight: 500; padding: 0.5rem 1.2rem; border: none; background: none; transition: color 0.2s; letter-spacing: 0.5px; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: 0; left: 1.2rem; right: 1.2rem; height: 1.5px; background: #1a1a1a; transform: scaleX(0); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+    nav a:hover { color: #1a1a1a; }
+    nav a:hover::after { transform: scaleX(1); }
+    nav a.active { color: #1a1a1a; font-weight: 600; }
+    nav a.active::after { transform: scaleX(1); }
+    .hamburger { display: none; position: absolute; right: 1.2rem; flex-direction: column; justify-content: center; align-items: center; width: 40px; height: 40px; cursor: pointer; gap: 5px; background: none; border: none; padding: 0; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: #1a1a1a; border-radius: 2px; transition: all 0.3s cubic-bezier(0.22,1,0.36,1); transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 199; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); flex-direction: column; padding: 0.8rem 1.5rem 1.2rem; gap: 0; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { text-decoration: none; color: #888; font-size: 0.95rem; font-weight: 500; padding: 0.85rem 0.5rem; border: none; border-bottom: 1px solid rgba(0,0,0,0.06); transition: color 0.2s; letter-spacing: 0.3px; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: #1a1a1a; }
+    .mobile-menu a.active { color: #1a1a1a; font-weight: 600; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: 64px;
+      background: linear-gradient(160deg, #1c3050 0%, #1c3050 60%, #1c3050 100%);
+      text-align: center; padding-bottom: 3rem; padding-top: calc(64px + 3rem);
+      color: #fff;
+    }
+    .page-hero p { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.5rem; font-weight: 600; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); }
+
+    /* SECTION */
+    section { padding: 4rem 1.5rem; }
+    .section-label { text-align: center; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.6rem; font-weight: 600; }
+    .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--text-dark); margin-bottom: 3rem; line-height: 1.3; }
+    .section-title span { color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ITINERARY */
+    .itinerary-wrapper { max-width: 880px; margin: 0 auto; }
+    .day-tabs { display: flex; flex-wrap: nowrap; gap: 0.35rem; justify-content: center; margin-bottom: 2.5rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+    .day-tab { padding: 0.42rem 0.9rem; border: 1.5px solid rgba(160,120,64,0.2); border-radius: 50px; background: var(--white); color: var(--text-mid); font-size: 0.8rem; cursor: pointer; font-family: 'Sarabun', sans-serif; font-weight: 500; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; }
+    .day-tab:hover { border-color: var(--accent); background: var(--accent-pale); color: var(--accent-dark); }
+    .day-tab.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 600; box-shadow: 0 2px 12px rgba(160,120,64,0.2); }
+    .day-panel { display: none; animation: panelIn 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .day-panel.active { display: block; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .day-panel-inner { background: var(--white); border-radius: 20px; padding: 2rem 2.5rem; box-shadow: 0 4px 24px var(--shadow-dark); border: 1px solid rgba(160,120,64,0.2); }
+    .day-panel h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text-dark); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent-pale); display: flex; align-items: center; gap: 0.6rem; }
+    .day-panel h3::before { content: ''; display: inline-block; width: 4px; height: 1.2em; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
+    .timeline { position: relative; padding-left: 1.8rem; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--accent), rgba(160,120,64,0.2)); border-radius: 1px; }
+    .tl-item { position: relative; margin-bottom: 1.6rem; }
+    .tl-item::before { content: ''; position: absolute; left: -1.8rem; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2.5px solid var(--white); box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgba(160,120,64,0.2); }
+    .tl-time { font-size: 0.75rem; color: var(--accent-dark); font-weight: 700; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .tl-place { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 5px; }
+    .tl-details { list-style: none; padding: 0; }
+    .tl-details li { font-size: 0.84rem; color: var(--text-soft); line-height: 1.65; padding-left: 1rem; position: relative; }
+    .tl-details li::before { content: '◆'; position: absolute; left: 0; color: var(--accent); font-size: 0.5rem; top: 0.35em; }
+    .hotel-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--accent-pale); color: var(--accent-dark); border: 1px solid rgba(160,120,64,0.2); border-radius: 8px; padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 500; margin-top: 1.2rem; }
+
+    /* BUDGET CARD */
+    .budget-card { max-width: 680px; margin: 0 auto; background: linear-gradient(135deg,#c9a96e 0%,#e0c898 50%,#a07840 100%); border-radius: 28px; padding: 3.5rem 2.5rem; text-align: center; box-shadow: 0 12px 50px rgba(160,120,64,0.2); position: relative; overflow: hidden; }
+    .budget-card::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.1); pointer-events: none; }
+    .budget-card::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.08); pointer-events: none; }
+    .budget-card p.label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 700; margin-bottom: 0.6rem; }
+    .budget-card h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.1rem); color: #fff; margin-bottom: 0.5rem; }
+    .budget-card .sub { font-size: 0.92rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+    .budget-card .amount { font-family: 'Playfair Display', serif; font-size: clamp(3rem,8vw,5rem); font-weight: 700; color: #fff; line-height: 1; margin-bottom: 0.6rem; }
+    .budget-card .note { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; }
+    .btn-white { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; color: var(--accent-dark); border: none; padding: 0.9rem 2.6rem; border-radius: 50px; font-size: 1rem; font-family: 'Sarabun', sans-serif; font-weight: 700; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: all 0.25s; }
+    .btn-white:hover { background: #ffebee; transform: translateY(-2px); }
+
+    /* BOOKING MODAL */
+    #bookingModal { display: none; opacity: 0; transition: opacity 0.3s ease; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1rem; }
+    .booking-inner { background: #fff; border-radius: 24px; padding: 2.5rem 2rem; width: 100%; max-width: 480px; position: relative; box-shadow: 0 24px 70px rgba(0,0,0,0.3); animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    .modal-close-btn { position: absolute; top: 1rem; right: 1rem; background: #f0f0f0; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .modal-close-btn:hover { background: #e0e0e0; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.92rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .form-group input { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #e0e0e0; border-radius: 10px; font-size: 0.95rem; font-family: 'Sarabun', sans-serif; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus { border-color: var(--accent); }
+    .btn-submit { width: 100%; padding: 1rem; background: var(--accent); border: none; border-radius: 12px; font-size: 1.05rem; font-family: 'Sarabun', sans-serif; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 4px 18px rgba(160,120,64,0.2); transition: all 0.22s; }
+    .btn-submit:hover { background: var(--accent-dark); }
+
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer span { color: var(--accent-light); }
+
+    @media (max-width: 768px) {
+      .nav-logo { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { justify-content: flex-start; padding: 0 1rem; }
+      .day-panel-inner { padding: 1.4rem 1.1rem; }
+      .day-tabs { gap: 0.3rem; }
+      .day-tab { padding: 0.35rem 0.7rem; font-size: 0.76rem; }
+    }
+    @media (max-width: 480px) {
+      .day-tabs { justify-content: flex-start; }
+      .day-tab { padding: 0.3rem 0.6rem; font-size: 0.73rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-links">
+    <a href="index.html">ไฮไลต์ของทริป</a>
+    <a href="itinerary.html" class="active">โปรแกรมทัวร์</a>
+    <a href="poster.html">โปสเตอร์ทริป</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">ไฮไลต์ของทริป</a>
+  <a href="itinerary.html" class="active" onclick="closeMobileMenu()">โปรแกรมทัวร์</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์ทริป</a>
+  <a href="about.html" onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+</div>
+
+<div class="page-hero">
+  <p>12-Day Journey</p>
+  <h1>เส้นทางการเดินทาง</h1>
+</div>
+
+<section style="background:#fafafa;">
+  <div class="itinerary-wrapper reveal">
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="showDay(0,this)">วันที่ 1</button>
+      <button class="day-tab" onclick="showDay(1,this)">วันที่ 2</button>
+      <button class="day-tab" onclick="showDay(2,this)">วันที่ 3</button>
+      <button class="day-tab" onclick="showDay(3,this)">วันที่ 4</button>
+      <button class="day-tab" onclick="showDay(4,this)">วันที่ 5</button>
+      <button class="day-tab" onclick="showDay(5,this)">วันที่ 6</button>
+      <button class="day-tab" onclick="showDay(6,this)">วันที่ 7</button>
+      <button class="day-tab" onclick="showDay(7,this)">วันที่ 8</button>
+      <button class="day-tab" onclick="showDay(8,this)">วันที่ 9</button>
+      <button class="day-tab" onclick="showDay(9,this)">วันที่ 10</button>
+      <button class="day-tab" onclick="showDay(10,this)">วันที่ 11</button>
+      <button class="day-tab" onclick="showDay(11,this)">วันที่ 12</button>
+    </div>
+
+    <div class="day-panel active" id="day-0"><div class="day-panel-inner">
+      <h3>วันที่ 1 — กรุงเทพฯ → Barcelona (เดินทาง)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">20:00 น.</div><div class="tl-place">บ้าน/ที่พัก → สนามบินสุวรรณภูมิ</div><ul class="tl-details"><li>เดินทางมาถึงสนามบินเพื่อเช็กอินและโหลดสัมภาระ</li><li>ควรมาถึงก่อนเวลาอย่างน้อย 3 ชั่วโมงสำหรับไฟลต์ระหว่างประเทศ</li></ul></div>
+        <div class="tl-item"><div class="tl-time">21:00 น.</div><div class="tl-place">เคาน์เตอร์เช็กอิน → ตรวจคนเข้าเมือง</div><ul class="tl-details"><li>เช็กอินสายการบินและผ่านขั้นตอนตรวจคนเข้าเมือง</li></ul></div>
+        <div class="tl-item"><div class="tl-time">22:30 น.</div><div class="tl-place">โซนร้านอาหารในสนามบิน</div><ul class="tl-details"><li>รับประทานอาหารเย็นเบา ๆ ก่อนขึ้นเครื่อง — งบประมาณอาหาร: 40 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">23:50 น.</div><div class="tl-place">กรุงเทพฯ → Barcelona</div><ul class="tl-details"><li>ออกเดินทางโดยเครื่องบินระหว่างประเทศ — ค่าตั๋วเครื่องบิน: 1,600 Euro</li></ul></div>
+      </div>
+    </div></div>
+
+    <div class="day-panel" id="day-1"><div class="day-panel-inner">
+      <h3>วันที่ 2 — Barcelona </h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">07:30 น.</div><div class="tl-place">สนามบิน Barcelona</div><ul class="tl-details"><li>เดินทางถึงสนามบิน Barcelona ผ่านด่านตรวจคนเข้าเมืองและรับสัมภาระ</li></ul></div>
+        <div class="tl-item"><div class="tl-time">09:40 น.</div><div class="tl-place">โรงแรม Catalonia Eixample 1864</div><ul class="tl-details"><li>ฝากกระเป๋า พักสั้น ๆ — ค่าที่พัก: 180 Euro / คืน</li></ul></div>
+        <div class="tl-item"><div class="tl-time">11:00 น.</div><div class="tl-place">Sagrada Família</div><ul class="tl-details"><li>เข้าชมมหาวิหารสัญลักษณ์สำคัญของ Barcelona — ค่าเข้าชม: 80 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">14:00 น.</div><div class="tl-place">Park Güell</div><ul class="tl-details"><li>ชมงานโมเสกสีสันสดใส — ค่าเข้าชม: 36 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:00 น.</div><div class="tl-place">Eixample</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 70 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Catalonia Eixample 1864, Barcelona</span>
+    </div></div>
+
+    <div class="day-panel" id="day-2"><div class="day-panel-inner">
+      <h3>วันที่ 3 — Barcelona </h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Gothic Quarter</div><ul class="tl-details"><li>ชมตรอกแคบ อาคารประวัติศาสตร์ และบรรยากาศเมืองเก่า</li></ul></div>
+        <div class="tl-item"><div class="tl-time">10:45 น.</div><div class="tl-place">La Rambla</div><ul class="tl-details"><li>เดินเล่นบนถนนคนเดินชื่อดัง</li></ul></div>
+        <div class="tl-item"><div class="tl-time">14:00 น.</div><div class="tl-place">Barceloneta</div><ul class="tl-details"><li>พักผ่อนริมทะเลเมดิเตอร์เรเนียน</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:00 น.</div><div class="tl-place">ย่าน Eixample</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 75 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Catalonia Eixample 1864, Barcelona</span>
+    </div></div>
+
+    <div class="day-panel" id="day-3"><div class="day-panel-inner">
+      <h3>วันที่ 4 — Barcelona → Madrid</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Barcelona → Madrid (AVE)</div><ul class="tl-details"><li>นั่งรถไฟความเร็วสูง AVE — ค่ารถไฟ: 120 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">15:00 น.</div><div class="tl-place">Royal Palace of Madrid</div><ul class="tl-details"><li>ชมสถาปัตยกรรมและความสำคัญทางประวัติศาสตร์ — ค่าเข้าชม: 32 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">ย่าน Sol / Plaza Mayor</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 75 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Catalonia Plaza Mayor, Madrid</span>
+    </div></div>
+
+    <div class="day-panel" id="day-4"><div class="day-panel-inner">
+      <h3>วันที่ 5 — Madrid (Prado &amp; Retiro)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Prado Museum</div><ul class="tl-details"><li>เรียนรู้ผลงานศิลปะสำคัญของสเปน — ค่าเข้าชม: 30 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">12:00 น.</div><div class="tl-place">Retiro Park</div><ul class="tl-details"><li>เดินเล่นพักผ่อนและถ่ายภาพ</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">ย่าน Gran Vía</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 80 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Catalonia Plaza Mayor, Madrid</span>
+    </div></div>
+
+    <div class="day-panel" id="day-5"><div class="day-panel-inner">
+      <h3>วันที่ 6 — Day Trip: Toledo</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">08:45 น.</div><div class="tl-place">Madrid → Toledo (Renfe)</div><ul class="tl-details"><li>ค่ารถไฟไป-กลับ: 68 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">09:30 น.</div><div class="tl-place">เมืองเก่า Toledo</div><ul class="tl-details"><li>เดินชมเมืองเก่าและจุดชมวิวสำคัญ — งบอาหารรวมทั้งวัน: 70 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">15:30 น.</div><div class="tl-place">Toledo → Madrid</div><ul class="tl-details"><li>นั่งรถไฟกลับ</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Catalonia Plaza Mayor, Madrid</span>
+    </div></div>
+
+    <div class="day-panel" id="day-6"><div class="day-panel-inner">
+      <h3>วันที่ 7 — Madrid → Seville</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Madrid → Seville (AVE)</div><ul class="tl-details"><li>ค่ารถไฟ: 90 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">15:00 น.</div><div class="tl-place">Seville Cathedral &amp; Giralda</div><ul class="tl-details"><li>ค่าเข้าชมรวม: 42 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">17:15 น.</div><div class="tl-place">Plaza de España</div><ul class="tl-details"><li>เดินเล่น ถ่ายภาพ และชมสถาปัตยกรรม</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">Centro</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 75 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Hotel Casa 1800 Sevilla</span>
+    </div></div>
+
+    <div class="day-panel" id="day-7"><div class="day-panel-inner">
+      <h3>วันที่ 8 — Seville (Alcázar &amp; Flamenco)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Real Alcázar of Seville</div><ul class="tl-details"><li>ค่าเข้าชม: 31 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">11:30 น.</div><div class="tl-place">Santa Cruz</div><ul class="tl-details"><li>เดินเล่นในตรอกซอกซอย — งบอาหารรวมทั้งวัน: 85 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">20:30 น.</div><div class="tl-place">Flamenco Show</div><ul class="tl-details"><li>ค่าเข้าชม: 60 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Hotel Casa 1800 Sevilla</span>
+    </div></div>
+
+    <div class="day-panel" id="day-8"><div class="day-panel-inner">
+      <h3>วันที่ 9 — Seville → Lisbon</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">10:00 น.</div><div class="tl-place">Seville → Lisbon (เครื่องบิน)</div><ul class="tl-details"><li>ค่าตั๋วเครื่องบิน: 180 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">15:00 น.</div><div class="tl-place">Belém Tower</div><ul class="tl-details"><li>ค่าเข้าชม: 30 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">16:00 น.</div><div class="tl-place">Jerónimos Monastery</div><ul class="tl-details"><li>ค่าเข้าชม: 36 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">Belém / Centro</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 80 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Lumen Hotel Lisbon</span>
+    </div></div>
+
+    <div class="day-panel" id="day-9"><div class="day-panel-inner">
+      <h3>วันที่ 10 — Lisbon (Alfama &amp; Castle)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">Praça do Comércio</div><ul class="tl-details"><li>ชมจัตุรัสริมแม่น้ำ Tagus</li></ul></div>
+        <div class="tl-item"><div class="tl-time">10:15 น.</div><div class="tl-place">Alfama</div><ul class="tl-details"><li>เดินชมตรอกเล็กและบรรยากาศดั้งเดิมของ Lisbon</li></ul></div>
+        <div class="tl-item"><div class="tl-time">14:00 น.</div><div class="tl-place">São Jorge Castle</div><ul class="tl-details"><li>ค่าเข้าชม: 34 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">Baixa / Centro</div><ul class="tl-details"><li>รับประทานอาหารเย็น — งบอาหารรวมทั้งวัน: 85 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Lumen Hotel Lisbon</span>
+    </div></div>
+
+    <div class="day-panel" id="day-10"><div class="day-panel-inner">
+      <h3>วันที่ 11 — Sintra &amp; Cabo da Roca</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">08:30 น.</div><div class="tl-place">Lisbon → Sintra (รถไฟ)</div><ul class="tl-details"><li>เส้นทาง day trip ยอดนิยมจากลิสบอน</li></ul></div>
+        <div class="tl-item"><div class="tl-time">09:30 น.</div><div class="tl-place">Pena Palace</div><ul class="tl-details"><li>ค่าเข้าชม: 40 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">14:30 น.</div><div class="tl-place">Cabo da Roca</div><ul class="tl-details"><li>จุดตะวันตกสุดของยุโรปแผ่นดินใหญ่</li></ul></div>
+        <div class="tl-item"><div class="tl-time">19:30 น.</div><div class="tl-place">Lisbon Centro</div><ul class="tl-details"><li>รับประทานอาหารเย็นมื้อพิเศษ — งบอาหารรวมทั้งวัน: 80 Euro</li></ul></div>
+      </div>
+      <span class="hotel-badge">🏨 ที่พัก: Lumen Hotel Lisbon</span>
+    </div></div>
+
+    <div class="day-panel" id="day-11"><div class="day-panel-inner">
+      <h3>วันที่ 12 — Lisbon → Bangkok (เดินทางกลับ)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">07:30 น.</div><div class="tl-place">โรงแรม</div><ul class="tl-details"><li>รับประทานอาหารเช้าและเช็กเอาต์</li></ul></div>
+        <div class="tl-item"><div class="tl-time">09:00 น.</div><div class="tl-place">โรงแรม → สนามบิน Lisbon</div><ul class="tl-details"><li>ค่าแท็กซี่: 15 Euro</li></ul></div>
+        <div class="tl-item"><div class="tl-time">14:00 น.</div><div class="tl-place">Lisbon → Bangkok</div><ul class="tl-details"><li>ออกเดินทางกลับกรุงเทพฯ — ค่าตั๋วเครื่องบิน: 1,500 Euro</li></ul></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section style="padding:4rem 1.5rem;background:#fafafa;">
+  <div class="budget-card reveal">
+    <p class="label">Estimated Cost</p>
+    <h2>งบประมาณโดยประมาณ</h2>
+    <p class="sub">ทริปสุด Exclusive ครบจบทั้งศิลปะ ประวัติศาสตร์ และวัฒนธรรม</p>
+    <div class="amount">6,991 €</div>
+    <p class="note">(ประมาณ 265,658 บาท) สำหรับ 2 ท่าน</p>
+    <button class="btn-white" onclick="openBookingModal()">✈ จองทริป</button>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal">
+  <div class="booking-inner">
+    <button class="modal-close-btn" onclick="closeBookingModal()">✕</button>
+    <h2 style="font-size:1.6rem;font-weight:700;color:var(--text-dark);margin-bottom:1.8rem;text-align:center;">แบบฟอร์มลงทะเบียนจอง</h2>
+    <form onsubmit="submitBooking(event)">
+      <div class="form-group"><label>ชื่อ – นามสกุล</label><input type="text" placeholder="ตัวอย่าง: มานิดา พันธ์ดี" required /></div>
+      <div class="form-group"><label>เบอร์โทรศัพท์ติดต่อ</label><input type="tel" placeholder="ตัวอย่าง: 0912365489" required /></div>
+      <div class="form-group"><label>อีเมล</label><input type="email" placeholder="ตัวอย่าง: example@email.com" required /></div>
+      <div class="form-group" style="margin-bottom:2rem;"><label>จำนวนผู้เดินทาง (ท่าน)</label><input type="number" value="2" min="1" required /></div>
+      <button type="submit" class="btn-submit">ยืนยันการจอง</button>
+    </form>
+  </div>
+</div>
+
+<footer>© 2026 <span>Iberian Dream</span> Tour · Soulscape Explorer · All rights reserved.</footer>
+
+<script>
+  var nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 40); });
+  function toggleMenu() {
+    var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+    m.classList.toggle('open'); b.classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+    if (!m.contains(e.target) && !b.contains(e.target)) { m.classList.remove('open'); b.classList.remove('open'); }
+  });
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+  function showDay(i, btn) {
+    document.querySelectorAll('.day-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.day-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.getElementById('day-' + i).classList.add('active');
+    btn.classList.add('active');
+  }
+  function openBookingModal() {
+    var m = document.getElementById('bookingModal');
+    m.style.display = 'flex'; requestAnimationFrame(function() { m.style.opacity = '1'; });
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBookingModal() {
+    var m = document.getElementById('bookingModal');
+    m.style.opacity = '0'; setTimeout(function() { m.style.display = 'none'; }, 300);
+    document.body.style.overflow = '';
+  }
+  function submitBooking(e) {
+    e.preventDefault();
+    closeBookingModal();
+    alert('ขอบคุณ! เราจะติดต่อกลับโดยเร็วที่สุด 🌿');
+  }
+  document.getElementById('bookingModal').addEventListener('click', function(e) { if (e.target === this) closeBookingModal(); });
+</script>
+</body>
+</html>

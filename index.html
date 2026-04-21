@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iberian Dream: Spain &amp; Portugal Tour</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=1200&q=65" fetchpriority="high" />
+  <style>
+    :root {
+      --accent: #c9a96e; --accent-light: #e0c898; --accent-dark: #a07840;
+      --accent-pale: #f5efe4; --white: #FFFFFF;
+      --text-dark: #1A1A1A; --text-mid: #444444; --text-soft: #777777;
+      --navy: #0d1b2a; --navy-mid: #13243a; --navy-light: #1c3050;
+      --shadow: rgba(0,0,0,0.12); --shadow-dark: rgba(0,0,0,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    body { font-family: 'Sarabun', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; animation: pageFadeIn 0.6s ease both; }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 64px; display: flex; justify-content: center; align-items: center; gap: 0; padding: 0 2rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px) saturate(1.8); border-bottom: 1px solid rgba(0,0,0,0.08); transition: background 0.3s, box-shadow 0.3s; }
+    nav.scrolled { background: rgba(255,255,255,1); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { position: absolute; left: 2rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #1a1a1a; letter-spacing: 0.5px; font-style: italic; text-decoration: none; }
+    .nav-links { display: flex; gap: 0; align-items: center; }
+    nav a { text-decoration: none; color: #888; font-size: 0.82rem; font-weight: 500; padding: 0.5rem 1.2rem; border: none; background: none; transition: color 0.2s; letter-spacing: 0.5px; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: 0; left: 1.2rem; right: 1.2rem; height: 1.5px; background: #1a1a1a; transform: scaleX(0); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+    nav a:hover { color: #1a1a1a; }
+    nav a:hover::after { transform: scaleX(1); }
+    nav a.active { color: #1a1a1a; font-weight: 600; }
+    nav a.active::after { transform: scaleX(1); }
+    .hamburger { display: none; position: absolute; right: 1.2rem; flex-direction: column; justify-content: center; align-items: center; width: 40px; height: 40px; cursor: pointer; gap: 5px; background: none; border: none; padding: 0; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: #1a1a1a; border-radius: 2px; transition: all 0.3s cubic-bezier(0.22,1,0.36,1); transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 199; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); flex-direction: column; padding: 0.8rem 1.5rem 1.2rem; gap: 0; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { text-decoration: none; color: #888; font-size: 0.95rem; font-weight: 500; padding: 0.85rem 0.5rem; border: none; border-bottom: 1px solid rgba(0,0,0,0.06); transition: color 0.2s; letter-spacing: 0.3px; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: #1a1a1a; }
+    .mobile-menu a.active { color: #1a1a1a; font-weight: 600; }
+    #hero {
+      position: relative; height: 100vh; min-height: 580px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff; overflow: hidden;
+      background: var(--navy) url('https://wallpaperaccess.com/full/1431673.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(0,0,0,0.55) 0%,
+        rgba(10,30,15,0.45) 40%,
+        rgba(0,0,0,0.65) 100%);
+    }
+    #hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .hero-particles span { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.6); opacity: 0; animation: floatUp var(--dur,6s) var(--delay,0s) infinite ease-in; }
+    @keyframes floatUp { 0%{opacity:0;transform:translateY(0) scale(0.5)} 15%{opacity:0.5} 85%{opacity:0.2} 100%{opacity:0;transform:translateY(-80vh) scale(1.2)} }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0 2rem; max-width: 900px; width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; letter-spacing: 6px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 1.6rem;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.9s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px;
+      background: rgba(255,255,255,0.25); flex-shrink: 0;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.8rem, 9vw, 7rem);
+      line-height: 1; margin-bottom: 0; letter-spacing: -2px;
+      opacity: 0; animation: fadeUp 1s 0.5s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-content h1 em { font-style: italic; color: #ff8a80; }
+    .hero-divider {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4), transparent);
+      margin: 1.4rem auto;
+      opacity: 0; animation: fadeUp 0.8s 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-sub {
+      font-size: 0.95rem; color: rgba(255,255,255,0.65);
+      margin-bottom: 2rem; line-height: 1.8; letter-spacing: 0.5px;
+      opacity: 0; animation: fadeUp 0.9s 0.85s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      color: #fff; padding: 0.65rem 1.8rem; border-radius: 4px;
+      font-size: 0.88rem; font-weight: 400; letter-spacing: 2px;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(255,255,255,0.5);
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      opacity: 0; animation: fadeUp 0.9s 1s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-badge::before, .hero-badge::after {
+      content: ''; display: block; width: 6px; height: 6px;
+      border-radius: 50%; background: rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+    .hero-stats {
+      display: flex; align-items: center; gap: 0; margin-top: 3.5rem;
+      opacity: 0; animation: fadeUp 0.9s 1.2s cubic-bezier(0.22,1,0.36,1) forwards;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; overflow: hidden;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.2);
+    }
+    .hero-stat {
+      text-align: center; padding: 1rem 2rem;
+      transition: background 0.25s;
+    }
+    .hero-stat:hover { background: rgba(255,255,255,0.06); }
+    .hero-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 700; color: #fff; line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-top: 0.3rem;
+    }
+    .hero-stat-sep { width: 1px; background: rgba(255,255,255,0.1); align-self: stretch; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.3); font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.8s 1.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%,100%{transform:scaleY(1);opacity:0.35} 50%{transform:scaleY(0.5);opacity:0.8} }
+    section { padding: 5rem 1.5rem; }
+    .section-label { text-align: center; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--red-dark); margin-bottom: 0.6rem; font-weight: 600; }
+    .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3vw,2.4rem); color: var(--text-dark); margin-bottom: 3rem; line-height: 1.3; }
+    .section-title span { color: var(--red); }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1{transition-delay:0.1s} .reveal-delay-2{transition-delay:0.2s} .reveal-delay-3{transition-delay:0.3s}
+    .reveal-delay-4{transition-delay:0.4s} .reveal-delay-5{transition-delay:0.5s} .reveal-delay-6{transition-delay:0.6s}
+    #highlights { background: var(--navy); padding: 5rem 0; }
+    #highlights .section-label { color: rgba(255,255,255,0.4); }
+    #highlights .section-title { color: #fff; }
+    #highlights .section-title span { color: var(--accent); }
+    .highlights-grid { display: flex; height: 340px; width: 100%; overflow: hidden; }
+    .highlight-card { position: relative; flex: 1; overflow: hidden; cursor: pointer; transition: flex 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .highlight-card:hover { flex: 2.2; }
+    .card-img { position: absolute; inset: 0; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .highlight-card:hover .card-img img { transform: scale(1.08); }
+    .card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.1) 100%); transition: background 0.5s; }
+    .highlight-card:hover .card-img-overlay { background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.15) 100%); }
+    .card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem 1.2rem 1.4rem; z-index: 2; }
+    .card-tag { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #fff; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-size 0.4s; }
+    .highlight-card:hover .card-body h3 { font-size: 1.4rem; }
+    .card-body p { font-size: 0.8rem; color: rgba(255,255,255,0.78); line-height: 1.55; max-height: 0; overflow: hidden; transition: max-height 0.45s ease, opacity 0.45s ease, margin-top 0.3s; opacity: 0; margin-top: 0; }
+    .highlight-card:hover .card-body p { max-height: 80px; opacity: 1; margin-top: 0.5rem; }
+    @keyframes modalIn { from{opacity:0;transform:scale(0.92)} to{opacity:1;transform:scale(1)} }
+    footer { background: #060e16; color: rgba(255,255,255,0.35); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer span { color: var(--accent); }
+    @media (max-width: 768px) {
+      .nav-logo{display:none} .nav-links{display:none} .hamburger{display:flex}
+      nav{justify-content:flex-start;padding:0 1rem}
+      .hero-content h1{font-size:clamp(2.2rem,10vw,3.5rem)}
+      section{padding:3.5rem 1.2rem}
+      .highlights-grid{flex-direction:column;height:auto}
+      .highlight-card{flex:none;height:200px}
+      .highlight-card:hover{flex:none}
+    }
+    @media (max-width: 480px) {
+      .highlight-card{height:180px}
+      .card-body p{max-height:80px;opacity:1;margin-top:0.4rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">ไฮไลต์ของทริป</a>
+    <a href="itinerary.html">โปรแกรมทัวร์</a>
+    <a href="poster.html">โปสเตอร์ทริป</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="active" onclick="closeMobileMenu()">ไฮไลต์ของทริป</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรมทัวร์</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์ทริป</a>
+  <a href="about.html" onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+</div>
+
+<section id="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Soulscape Explorer</p>
+    <h1>Iberian <em>Dream</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Spain &amp; Portugal Exclusive Tour &nbsp;&nbsp;·&nbsp;&nbsp; 2 ประเทศ &nbsp;·&nbsp; 6 เมือง &nbsp;·&nbsp; 12 วัน</p>
+    <span class="hero-badge">7 – 18 พฤษภาคม 2026</span>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">2</div><div class="lbl">ประเทศ</div></div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat"><div class="num">6</div><div class="lbl">เมือง</div></div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat"><div class="num">12</div><div class="lbl">วัน</div></div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat"><div class="num">9</div><div class="lbl">สมาชิก</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<section id="highlights">
+  <p class="section-label reveal">Destinations</p>
+  <h2 class="section-title reveal">ไฮไลต์ของ<span>ทริป</span></h2>
+  <div class="highlights-grid">
+    <div class="highlight-card reveal reveal-delay-1" onclick="openDestModal(0)">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=600&q=80" alt="Barcelona" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">01 · SPAIN ·</span><h3>Barcelona</h3><p>ตื่นตากับมหาวิหาร Sagrada Família และสถาปัตยกรรมระดับโลกของเกาดี้</p></div>
+    </div>
+    <div class="highlight-card reveal reveal-delay-2" onclick="openDestModal(1)">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=600&q=80" alt="Madrid" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">02 · SPAIN ·</span><h3>Madrid</h3><p>นั่งรถไฟความเร็วสูงสู่มาดริด ชมพระราชวังหลวง และเสพงานศิลปะที่ Prado Museum</p></div>
+    </div>
+    <div class="highlight-card reveal reveal-delay-3" onclick="openDestModal(2)">
+      <div class="card-img"><img src="https://iberiandream.netlify.app/Toledo_(37737041515).jpg" alt="Toledo" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">03 · SPAIN ·</span><h3>Toledo</h3><p>เยือนเมืองมรดกโลกที่ผสมผสานวัฒนธรรม ชมสถาปัตยกรรมยุคกลางที่งดงาม</p></div>
+    </div>
+    <div class="highlight-card reveal reveal-delay-4" onclick="openDestModal(3)">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=600&q=80" alt="Seville" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">04 · SPAIN ·</span><h3>Seville</h3><p>สัมผัสอารยธรรมอันดาลูเซียที่ Plaza de España และชมการแสดงฟลามิงโก้ของแท้</p></div>
+    </div>
+    <div class="highlight-card reveal reveal-delay-5" onclick="openDestModal(4)">
+      <div class="card-img"><img src="https://iberiandream.netlify.app/title_world_pt_lisbon.jpg" alt="Lisbon" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">05 · PORTUGAL ·</span><h3>Lisbon</h3><p>นั่งรถรางสายคลาสสิก ชมหอคอย Belém และชิมทาร์ตไข่ต้นตำรับโปรตุเกส</p></div>
+    </div>
+    <div class="highlight-card reveal reveal-delay-6" onclick="openDestModal(5)">
+      <div class="card-img"><img src="https://iberiandream.netlify.app/sintra_placeholder.jpg" alt="Sintra" /><div class="card-img-overlay"></div></div>
+      <div class="card-body"><span class="card-tag">06 · PORTUGAL ·</span><h3>Sintra &amp; Cabo da Roca</h3><p>เข้าชม Pena Palace สีสันสดใส และชมวิวสุดขอบทวีปยุโรปที่ Cabo da Roca</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATION MODAL -->
+<div id="destModal" style="display:none;opacity:0;transition:opacity 0.3s ease;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.78);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:#fff;border-radius:24px;width:100%;max-width:560px;overflow:hidden;position:relative;box-shadow:0 28px 80px rgba(0,0,0,0.35);animation:modalIn 0.35s cubic-bezier(0.22,1,0.36,1);">
+    <button onclick="closeDestModal()" style="position:absolute;top:1rem;right:1rem;z-index:2;background:rgba(0,0,0,0.35);border:none;width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;">&#x2715;</button>
+    <div style="height:240px;overflow:hidden;position:relative;">
+      <img id="destModalImgEl" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:1rem;left:1.4rem;">
+        <span id="destModalTag" style="background:#2E7D32;color:#fff;border-radius:50px;padding:0.2rem 0.8rem;font-size:0.75rem;font-weight:700;"></span>
+      </div>
+    </div>
+    <div style="padding:1.8rem 2rem 2rem;">
+      <h2 id="destModalTitle" style="font-family:'Playfair Display',serif;font-size:1.7rem;color:#1A1A1A;margin-bottom:0.4rem;"></h2>
+      <p id="destModalSub" style="font-size:0.82rem;color:#1B5E20;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.2rem;"></p>
+      <p id="destModalDesc" style="font-size:0.93rem;color:#777;line-height:1.8;margin-bottom:1.4rem;"></p>
+      <div id="destModalHighlights" style="display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.6rem;"></div>
+      <a href="itinerary.html" style="display:block;width:100%;padding:0.85rem;background:#2E7D32;border:none;border-radius:12px;font-size:1rem;font-family:'Sarabun',sans-serif;font-weight:700;color:#fff;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 16px rgba(46,125,50,0.25);">&#x2708; ดูโปรแกรมทัวร์</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 <span>Iberian Dream</span> Tour &nbsp;&middot;&nbsp; Soulscape Explorer &nbsp;&middot;&nbsp; All rights reserved.
+</footer>
+
+<script>
+(function() {
+  var c = document.getElementById('heroParticles');
+  for (var i = 0; i < 28; i++) {
+    var s = document.createElement('span');
+    s.style.cssText = 'left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;--dur:'+(5+Math.random()*8)+'s;--delay:'+Math.random()*8+'s;width:'+(2+Math.random()*4)+'px;height:'+(2+Math.random()*4)+'px';
+    c.appendChild(s);
+  }
+})();
+
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 40); });
+
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  m.classList.toggle('open'); b.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m.contains(e.target) && !b.contains(e.target)) { m.classList.remove('open'); b.classList.remove('open'); }
+});
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+var destinations = [
+  { title: 'Barcelona', tag: 'Spain', sub: 'วันที่ 2–3 ของทริป', img: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=800&q=80', desc: 'บาร์เซโลนา เมืองหลวงของแคว้นกาตาลุญญา ขึ้นชื่อเรื่องสถาปัตยกรรมสุดล้ำของ Antoni Gaudí', highlights: ['🕌 Sagrada Família — มหาวิหารที่ยังสร้างไม่เสร็จมากว่า 140 ปี', '🌿 Park Güell — สวนโมเสกสีสันสดใสบนเนินเขา', '🏛 Passeig de Gràcia — ถนนสายหรูพร้อม Casa Batlló & Casa Milà', '🏖 Barceloneta — ชายหาดริมทะเลเมดิเตอร์เรเนียน', '🏰 Gothic Quarter — ย่านเมืองเก่าอายุกว่า 2,000 ปี'] },
+  { title: 'Madrid', tag: 'Spain', sub: 'วันที่ 4–6 ของทริป', img: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=800&q=80', desc: 'มาดริด เมืองหลวงของสเปน ศูนย์กลางศิลปะและวัฒนธรรมระดับโลก', highlights: ['🎨 Prado Museum — หนึ่งในพิพิธภัณฑ์ศิลปะที่ดีที่สุดในโลก', '👑 Royal Palace of Madrid — พระราชวังหลวงที่ใหญ่ที่สุดในยุโรปตะวันตก', '🌳 Retiro Park — สวนสาธารณะขนาดใหญ่ใจกลางเมือง', '🛍 Gran Vía — ถนนช้อปปิ้งสายหลักของมาดริด', '⭕ Puerta del Sol — จุดศูนย์กลางของสเปน'] },
+  { title: 'Toledo', tag: 'Spain', sub: 'วันที่ 6 — Day Trip', img: 'https://iberiandream.netlify.app/Toledo_(37737041515).jpg', desc: 'โตเลโด เมืองมรดกโลก UNESCO ที่ตั้งอยู่บนเนินเขาริมแม่น้ำ Tagus', highlights: ['⛪ Toledo Cathedral — มหาวิหารโกธิกอันยิ่งใหญ่', '🏰 Alcázar of Toledo — ป้อมปราการบนยอดเขา', '🕌 Mosque of Cristo de la Luz — มัสยิดเก่าแก่ยุคมัวร์', '🗡 ดาบโตเลโด — งานฝีมือโลหะชื่อดังระดับโลก', '🌅 วิวพาโนรามา — ชมเมืองจากจุดชมวิว Mirador del Valle'] },
+  { title: 'Seville', tag: 'Spain', sub: 'วันที่ 7–8 ของทริป', img: 'https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=800&q=80', desc: 'เซบียา เมืองหลวงของแคว้นอันดาลูเซีย เต็มไปด้วยกลิ่นอายของวัฒนธรรมมัวร์และฟลามิงโก้', highlights: ['🕌 Real Alcázar — พระราชวังสไตล์ Mudéjar มรดกโลก UNESCO', '⛪ Seville Cathedral — มหาวิหารโกธิกที่ใหญ่ที่สุดในโลก', '🌸 Plaza de España — จัตุรัสสถาปัตยกรรมอันตระการตา', '💃 Flamenco Show — การแสดงฟลามิงโก้ของแท้แห่ง Andalusia', '🏘 Santa Cruz — ย่านเมืองเก่าตรอกซอกซอยสุดโรแมนติก'] },
+  { title: 'Lisbon', tag: 'Portugal', sub: 'วันที่ 9–11 ของทริป', img: 'https://iberiandream.netlify.app/title_world_pt_lisbon.jpg', desc: 'ลิสบอน เมืองหลวงของโปรตุเกส เมืองแห่งเนินเขา รถราง และบรรยากาศย้อนยุค', highlights: ['🗼 Belém Tower — หอคอยสัญลักษณ์ยุคสำรวจโลก', '⛪ Jerónimos Monastery — อารามสไตล์ Manueline มรดกโลก', '🚃 Tram 28 — รถรางสายประวัติศาสตร์ผ่านย่าน Alfama', '🏰 São Jorge Castle — ปราสาทบนยอดเขาวิวเมืองสวยงาม', '🥧 Pastéis de Belém — ทาร์ตไข่ต้นตำรับโปรตุเกส'] },
+  { title: 'Sintra & Cabo da Roca', tag: 'Portugal', sub: 'วันที่ 11 — Day Trip', img: 'https://iberiandream.netlify.app/sintra_placeholder.jpg', desc: 'ซินตรา เมืองเทพนิยายที่ซ่อนตัวอยู่ในป่าบนเนินเขา เต็มไปด้วยพระราชวังสีสันสดใส', highlights: ['🏯 Pena Palace — พระราชวังสีสันสดใสสไตล์โรแมนติก', '🌿 Quinta da Regaleira — คฤหาสน์ลึกลับพร้อมบ่อน้ำเวียน', '🏰 Sintra National Palace — พระราชวังกลางเมืองอายุกว่า 600 ปี', '🌊 Cabo da Roca — แหลมตะวันตกสุดของยุโรป', '🌅 วิวมหาสมุทรแอตแลนติก — พระอาทิตย์ตกที่ขอบโลก'] }
+];
+
+function openDestModal(i) {
+  var d = destinations[i];
+  document.getElementById('destModalImgEl').src = d.img;
+  document.getElementById('destModalImgEl').alt = d.title;
+  document.getElementById('destModalTag').textContent = d.tag;
+  document.getElementById('destModalTitle').textContent = d.title;
+  document.getElementById('destModalSub').textContent = d.sub;
+  document.getElementById('destModalDesc').textContent = d.desc;
+  var hl = document.getElementById('destModalHighlights');
+  hl.innerHTML = '';
+  d.highlights.forEach(function(h) {
+    var row = document.createElement('div');
+    row.style.cssText = 'background:#E8F5E9;border-radius:10px;padding:0.55rem 0.8rem;font-size:0.86rem;color:#1A1A1A;line-height:1.5;border:1px solid rgba(46,125,50,0.2);';
+    row.textContent = h;
+    hl.appendChild(row);
+  });
+  var m = document.getElementById('destModal');
+  m.style.display = 'flex';
+  requestAnimationFrame(function() { m.style.opacity = '1'; });
+  document.body.style.overflow = 'hidden';
+}
+function closeDestModal() {
+  var m = document.getElementById('destModal');
+  m.style.opacity = '0';
+  setTimeout(function() { m.style.display = 'none'; }, 300);
+  document.body.style.overflow = '';
+}
+document.getElementById('destModal').addEventListener('click', function(e) { if (e.target === this) closeDestModal(); });
+</script>
+</body>
+</html>

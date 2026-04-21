@@ -1,0 +1,229 @@
+!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับเรา — Iberian Dream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: hwb(236 6% 64%); --accent-light: #e0c898; --accent-dark: #a07840;
+      --accent-pale: #f5efe4; --white: #FFFFFF;
+      --text-dark: #1A1A1A; --text-mid: #444444; --text-soft: #777777;
+      --navy: #0d1b2a; --navy-mid: #13243a; --navy-light: #1c3050;
+      --shadow: rgba(0,0,0,0.12); --shadow-dark: rgba(0,0,0,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Sarabun', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; animation: pageFadeIn 0.5s ease both; }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--accent-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; display: flex; justify-content: center; align-items: center;
+      gap: 0; padding: 0 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px) saturate(1.8);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled { background: rgba(255,255,255,1); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { position: absolute; left: 2rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #1a1a1a; letter-spacing: 0.5px; font-style: italic; text-decoration: none; }
+    .nav-links { display: flex; gap: 0; align-items: center; }
+    nav a { text-decoration: none; color: #888; font-size: 0.82rem; font-weight: 500; padding: 0.5rem 1.2rem; border: none; background: none; transition: color 0.2s; letter-spacing: 0.5px; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: 0; left: 1.2rem; right: 1.2rem; height: 1.5px; background: #1a1a1a; transform: scaleX(0); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+    nav a:hover { color: #1a1a1a; }
+    nav a:hover::after { transform: scaleX(1); }
+    nav a.active { color: #1a1a1a; font-weight: 600; }
+    nav a.active::after { transform: scaleX(1); }
+    .hamburger { display: none; position: absolute; right: 1.2rem; flex-direction: column; justify-content: center; align-items: center; width: 40px; height: 40px; cursor: pointer; gap: 5px; background: none; border: none; padding: 0; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: #1a1a1a; border-radius: 2px; transition: all 0.3s cubic-bezier(0.22,1,0.36,1); transform-origin: center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 199; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); flex-direction: column; padding: 0.8rem 1.5rem 1.2rem; gap: 0; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { text-decoration: none; color: #888; font-size: 0.95rem; font-weight: 500; padding: 0.85rem 0.5rem; border: none; border-bottom: 1px solid rgba(0,0,0,0.06); transition: color 0.2s; letter-spacing: 0.3px; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: #1a1a1a; }
+    .mobile-menu a.active { color: #1a1a1a; font-weight: 600; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: calc(64px + 3.5rem) 1.5rem 3rem;
+      background: linear-gradient(160deg, #f0f7f0 0%, #ffffff 100%);
+      text-align: center;
+    }
+    .page-hero p { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.5rem; font-weight: 600; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--text-dark); }
+
+    /* ABOUT */
+    section { padding: 4rem 1.5rem; }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    .about-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .members-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 860px; margin: 0 auto; }
+    .member-card {
+      position: relative; background: #fff; border-radius: 16px; padding: 1.4rem 1rem 1.2rem;
+      text-align: center; border: 1.5px solid rgba(160,120,64,0.2);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s;
+      overflow: hidden; cursor: default; display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+    }
+    .member-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-light), var(--accent-dark)); border-radius: 16px 16px 0 0; transform: scaleX(0); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+    .member-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(0,0,0,0.12); border-color: var(--accent); }
+    .member-card:hover::before { transform: scaleX(1); }
+    .member-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; flex-shrink: 0; }
+    .member-card:hover .member-avatar { transform: scale(1.1); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .member-name { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+    .member-num { display: inline-block; font-size: 0.7rem; color: var(--accent-dark); font-weight: 700; letter-spacing: 0.5px; background: var(--accent-pale); border: 1px solid rgba(160,120,64,0.2); border-radius: 50px; padding: 0.15rem 0.65rem; }
+
+    /* TRIP INFO CARD */
+    .trip-card { max-width: 680px; margin: 0 auto 3rem; background: linear-gradient(135deg,#c9a96e 0%,#e0c898 50%,#a07840 100%); border-radius: 24px; padding: 2.5rem 2rem; color: #fff; text-align: center; box-shadow: 0 12px 40px rgba(160,120,64,0.2); }
+    .trip-card h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .trip-card p { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .trip-stats { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    .trip-stat { text-align: center; }
+    .trip-stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+    .trip-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.65); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+    footer { background: var(--text-dark); color: rgba(255, 255, 255, 0.5); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer span { color: var(--accent-light); }
+
+    @media (max-width: 768px) {
+      .nav-logo { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { justify-content: flex-start; padding: 0 1rem; }
+      .members-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    }
+    @media (max-width: 480px) {
+      .members-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+      .member-card { padding: 1.3rem 0.8rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-links">
+    <a href="index.html">ไฮไลต์ของทริป</a>
+    <a href="itinerary.html">โปรแกรมทัวร์</a>
+    <a href="poster.html">โปสเตอร์ทริป</a>
+    <a href="about.html" class="active">เกี่ยวกับเรา</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">ไฮไลต์ของทริป</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรมทัวร์</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์ทริป</a>
+  <a href="about.html" class="active" onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+</div>
+
+<div class="page-hero">
+  <p>The Team</p>
+  <h1>เกี่ยวกับเรา</h1>
+</div>
+
+<section style="background: linear-gradient(160deg, #f0f7f0 0%, #ffffff 100%);">
+  <div class="about-inner">
+
+    <div class="trip-card reveal">
+      <h2>Soulscape Explorer</h2>
+      <p>ทริป Iberian Dream 2026 · Spain &amp; Portugal · 12 วัน</p>
+      <div class="trip-stats">
+        <div class="trip-stat"><div class="num">9</div><div class="lbl">สมาชิก</div></div>
+        <div class="trip-stat"><div class="num">12</div><div class="lbl">วัน</div></div>
+        <div class="trip-stat"><div class="num">6</div><div class="lbl">เมือง</div></div>
+        <div class="trip-stat"><div class="num">2</div><div class="lbl">ประเทศ</div></div>
+      </div>
+    </div>
+
+    <div class="members-grid">
+      <div class="member-card reveal reveal-delay-1">
+
+        <div class="member-name">กมลชนก เพชรพรหม</div>
+        <div class="member-num">เลขที่ 15</div>
+      </div>
+      <div class="member-card reveal reveal-delay-2">
+        <div class="member-name">ณัฏฐพิชชา จันทร์คงช่วย</div>
+        <div class="member-num">เลขที่ 18</div>
+      </div>
+      <div class="member-card reveal reveal-delay-3">
+
+        <div class="member-name">กฤตณัฐ แก้วมณี</div>
+        <div class="member-num">เลขที่ 21</div>
+      </div>
+      <div class="member-card reveal reveal-delay-4">
+
+        <div class="member-name">แพรวา อินทร์ชู</div>
+        <div class="member-num">เลขที่ 23</div>
+      </div>
+      <div class="member-card reveal reveal-delay-5">
+
+        <div class="member-name">ดวงมณี มะลิกา</div>
+        <div class="member-num">เลขที่ 26</div>
+      </div>
+      <div class="member-card reveal reveal-delay-6">
+
+        <div class="member-name">ณัฐนนท์ เขื่อนคำ</div>
+        <div class="member-num">เลขที่ 34</div>
+      </div>
+      <div class="member-card reveal reveal-delay-1">
+
+        <div class="member-name">เอมิกา เขนยงาม</div>
+        <div class="member-num">เลขที่ 42</div>
+      </div>
+      <div class="member-card reveal reveal-delay-2">
+
+        <div class="member-name">มงคลทิพย์ วิเศษ</div>
+        <div class="member-num">เลขที่ 53</div>
+      </div>
+      <div class="member-card reveal reveal-delay-3">
+
+        <div class="member-name">มานิดา พันธ์ดี</div>
+        <div class="member-num">เลขที่ 97</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 <span>Iberian Dream</span> Tour · Soulscape Explorer · All rights reserved.</footer>
+
+<script>
+  var nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 40); });
+  function toggleMenu() {
+    var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+    m.classList.toggle('open'); b.classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+    if (!m.contains(e.target) && !b.contains(e.target)) { m.classList.remove('open'); b.classList.remove('open'); }
+  });
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
